@@ -49,33 +49,40 @@ export default function MenuBar() {
   const { user, logout } = useAuth();
 
   const handleReset = () => {
-    if (!window.confirm("Reset all inputs to default?")) return;
+    if (!window.confirm("Reset all Inputs to default?")) return;
     window.location.reload();
   };
 
   const handleExportPDF = () => {
+    if (!user) {
+      alert("Please log in to export the PDF report.");
+      return;
+    }
+
     generateReport({
       inputs,
-        calc_inputs,
-        StemDesign,
-        StabilityCalculation,
-        ToeDesign,
-        HeelDesign,
-        MaterialQuantity,
-        ShearKey,
-        PassivePressure,
-        WaterPressure,
-        toeShear,
-        heelShear,
-        cementDetails,
-        designType,
+      calc_inputs,
+      StemDesign,
+      StabilityCalculation,
+      ToeDesign,
+      HeelDesign,
+      MaterialQuantity,
+      ShearKey,
+      PassivePressure,
+      WaterPressure,
+      toeShear,
+      heelShear,
+      cementDetails,
+      designType,
     });
   };
+
+
 
   return (
     <div className="menubar-wrapper">
       <Menubar className="custom-menubar">
-{/* 
+        {/* 
         
         <MenubarMenu>
           <MenubarTrigger className="custom-trigger">File</MenubarTrigger>
@@ -117,9 +124,19 @@ export default function MenuBar() {
         </MenubarMenu>
 
         {/* EXPORT PDF */}
-        <button className="custom-button" onClick={handleExportPDF}>
-          <FileDown className="menu-icon size-3"/>Export PDF
+        <button
+          className="custom-button"
+          onClick={() => {
+            if (!user) {
+              alert("Please log in to export the PDF report.");
+              return;
+            }
+            handleExportPDF();
+          }}
+        >
+          <FileDown className="menu-icon size-3" /> Export PDF
         </button>
+
 
         {/* RESET */}
         <button className="custom-button" onClick={handleReset}>

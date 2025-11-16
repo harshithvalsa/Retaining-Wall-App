@@ -19,8 +19,8 @@
   color: darkblue;
   font-family: "Times New Roman", Times, serif;
   font-weight: bold;
-  font-size: 1.75vw;
-  text-shadow: 2px 2px 4px gray;
+  font-size: 2vw;
+  text-shadow: 3px 3px 5px gray;
   margin: 0;
 }
 
@@ -65,6 +65,8 @@
   font-size: 0.9vw;
   font-weight: 600;
   color: darkblue;
+  text-shadow: 3px 3px 5px gray;
+
 }
 
 
@@ -78,20 +80,7 @@
   border-bottom: 2px solid #ddd;
 }
 
-.wall-2d-canvas {
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: block;
-  background: white;
 
-  /* 🔥 Inner shadows on all 4 sides */
-  box-shadow:
-    inset 0 4px 8px rgba(0, 0, 0, 0.25),   /* top shadow */
-    inset 0 -4px 8px rgba(0, 0, 0, 0.25),  /* bottom shadow */
-    inset 4px 0 8px rgba(0, 0, 0, 0.25),   /* left shadow */
-    inset -4px 0 8px rgba(0, 0, 0, 0.25);  /* right shadow */
-}
 
 
 
@@ -596,15 +585,27 @@
 /* ============================
    CANVAS AREA
    ============================ */
+/* ============================
+   CANVAS AREA
+   ============================ */
 .wall-2d-canvas {
-  flex: 1;                /* take entire remaining height */
-  width: 100%;
-  height: 100%;
-  border: 1px solid #ccc;
+  flex: 1;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 100%;
+  object-fit: contain;
+  aspect-ratio: 3 / 2;
   background: white;
-  border-radius: 6px;
-  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+
+  /* 🔥 Inner shadows on all 4 sides */
+  box-shadow:
+    inset 0 4px 8px rgba(0, 0, 0, 0.25),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.25),
+    inset 4px 0 8px rgba(0, 0, 0, 0.25),
+    inset -4px 0 8px rgba(0, 0, 0, 0.25);
 }
+
+
 /*-------------------------------------------------------menu styling*/
 /* WRAPPER */
 .menubar-wrapper {
@@ -750,10 +751,15 @@
     max-width: 100%;
     height: auto;
   }
-
   .wall-2d-canvas {
-    height: 350px !important;
-  }
+  width: 100% !important;
+  height: auto !important;
+  max-height: 60vh; /* or 70vh depending on your needs */
+  object-fit: contain;
+}
+
+
+ 
 }
 @media (min-width: 768px) and (max-width: 1024px) {
   .sidebar-container,
