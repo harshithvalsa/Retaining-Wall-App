@@ -1,0 +1,90 @@
+/* src/registration.css */
+
+/* container centered */
+.reg-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7fb;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* card */
+.reg-card {
+  width: 420px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(13, 38, 59, 0.12);
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+/* headings */
+.reg-title {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.reg-subtitle {
+  margin: 0 0 18px 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+/* form */
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* inputs (shadcn Input will receive this classname) */
+.reg-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* buttons */
+.reg-btn {
+  background: #0ea5a3;
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.reg-google {
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* small helpers */
+.reg-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 0;
+}
+
+.reg-footer {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #475569;
+  text-align: center;
+}
+
+.reg-link {
+  color: #0ea5a3;
+  margin-left: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}

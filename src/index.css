@@ -1,0 +1,816 @@
+* {
+  box-sizing: border-box;
+}
+/* Title */
+/* Title Bar Container */
+/* Title Bar Container */
+/* Title Bar */
+.title-container {
+  position: relative;
+  width: 100%;
+  background-color: mediumspringgreen;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.title {
+  color: darkblue;
+  font-family: "Times New Roman", Times, serif;
+  font-weight: bold;
+  font-size: 1.75vw;
+  text-shadow: 2px 2px 4px gray;
+  margin: 0;
+}
+
+.logo, .logo-right {
+  height: 100%;
+  width: auto;
+}
+
+.logo {
+  position: absolute;
+  left: 10px;
+}
+
+.logo-right {
+  position: absolute;
+  right: 10px;
+}
+
+.app-name-left {
+  position: absolute;
+  left: 5%;
+  top: 30%;
+  transform: translateY(-50%);
+  font-size: 1.5vw;
+  font-weight: bold;
+}
+
+.app-name-right {
+  position: absolute;
+  right: 5%;
+  top: 30%;
+  transform: translateY(-50%);
+  font-size: 1.5vw;
+  font-weight: bold;
+}
+
+.tagline {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9vw;
+  font-weight: 600;
+  color: darkblue;
+}
+
+
+.canvas-title {
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 8px;
+  background: #f4f4ff;
+  border-bottom: 2px solid #ddd;
+}
+
+.wall-2d-canvas {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: block;
+  background: white;
+
+  /* 🔥 Inner shadows on all 4 sides */
+  box-shadow:
+    inset 0 4px 8px rgba(0, 0, 0, 0.25),   /* top shadow */
+    inset 0 -4px 8px rgba(0, 0, 0, 0.25),  /* bottom shadow */
+    inset 4px 0 8px rgba(0, 0, 0, 0.25),   /* left shadow */
+    inset -4px 0 8px rgba(0, 0, 0, 0.25);  /* right shadow */
+}
+
+
+
+/* Main app layout */
+.app-container {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 120px); /* below title + menubar */
+  overflow: hidden;
+}
+
+/* Left Sidebar */
+.sidebar-container {
+  flex: 0 0 25%;
+  max-width: 25%;
+  overflow-y: auto;
+  background: rgba(208, 162, 235, 0.552);
+}
+
+/* Canvas Center */
+.canvas-container {
+  flex: 0 0 50%;
+  max-width: 50%;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Right Sidebar */
+.results-container {
+  flex: 0 0 25%;
+  max-width: 25%;
+  overflow-y: auto;
+  background: rgba(208, 162, 235, 0.552);
+}
+
+.sidebar-container,
+.results-container {
+  width: 25%;
+  max-width: 25%;
+  flex-shrink: 0;
+  overflow-x: hidden;
+}
+.canvas-container{
+  width: 50%;
+  max-width: 50%;
+  flex-shrink: 0;
+  overflow-x: hidden;
+}
+
+/* Sidebar title */
+.sidebar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #1f2937;
+  text-align: center;
+  font-family: "Times New Roman",Times,sans-serif;
+  font-style: bold;
+}
+
+/* Tabs */
+.sidebar-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.sidebar-tab-trigger {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  font-weight: 600;
+  color: #374151;
+  font-family: "Times New Roman",Times,sans-serif;
+  
+  font-style: bold;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.sidebar-tab-trigger[data-state="active"] {
+  border-color: black;
+  border-width: 20%;
+  color: black;
+  background-color: cyan;
+}
+
+/* Tabs content wrapper */
+.sidebar-tab-content-wrapper {
+  padding-top: 10px;
+}
+
+/* Tab content main container */
+.sidebar-tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Input wrapper arranged like table row */
+.sidebar-input-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two columns */
+  align-items: center;
+  gap: 10px;
+}
+
+/* Label styling */
+.sidebar-input-label {
+  font-weight: 600;
+  color: #374151;
+  text-align: right;
+  padding-right: 10px;
+  font-family: "Times New Roman",Times,sans-serif;
+  
+  font-style: bold;
+
+}
+
+/* Input styling */
+.sidebar-input {
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  outline: none;
+  font-size: 0.95rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+.sidebar-input:disabled {
+  background-color: #ffffff;
+  color: #1e293b;
+  opacity: 1;
+  border-color: #cbd5e1;   /* optional for border consistency */
+}
+
+
+.sidebar-input:focus {
+  border-color: #3b82f6;
+}
+
+/* Button styling */
+.sidebar-button {
+  background-color: #3b82f6;
+  color: white;
+  padding: 8px 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.2s;
+}
+
+.sidebar-button:hover {
+  background-color: #2563eb;
+}
+
+/* Select box container */
+.space-y-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Select label */
+.space-y-2 label {
+  text-align: right;
+  font-weight: 600;
+  color: #374151;
+  padding-right: 10px;
+}
+
+/* Scrollbar styling (optional) */
+.sidebar-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+/*menu bar styling  */
+/* ---- Menu Bar Styling ---- */
+.menubar-container {
+  width: 100%;
+  background-color: #1f2937; /* Dark slate background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  margin: auto;
+}
+
+.Main-menubar {
+  width: 100%;
+  background-color: lightsalmon !important;
+  color: white !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 12px;
+  border-bottom: 1px solid #374151;
+  display: flex;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.Main-menubar button,
+.Main-menubar [role="menuitem"],
+.Main-menubar [data-radix-collection-item] {
+  color: navy !important;
+  background: white!important;
+  cursor: pointer;
+  font-style: bold;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+  font-family: "Times New Roman",Times,sans-serif;
+  
+}
+
+.Main-menubar button:hover,
+.Main-menubar [role="menuitem"]:hover {
+  color: red !important;
+  
+}
+
+.Main-menubar [role="menu"] {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px;
+  padding: 4px 0;
+}
+
+.Main-menubar [role="menuitem"] {
+  padding: 6px 14px;
+}
+
+.Main-menubar [role="menuitem"]:hover {
+  background-color: navy!important;
+  color: whitesmoke!important;
+}
+.design-status {
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-left: 1.5rem;
+  margin-top: 5px;
+  display: inline-block;
+}
+
+.design-type {
+  color: #3b82f6;
+  font-weight: 600;
+  margin-left: 6px;
+}
+/* 🔹 Main Menubar (top ribbon) */
+
+
+/* 🔹 Dropdown (menu content box) */
+.Main-menubar [role="menu"] {
+  background-color: #1e293b !important; /* dark blue-gray background */
+  color: #f1f5f9 !important; /* light text */
+  border: 1px solid #334155 !important; /* border color */
+  border-radius: 8px !important;
+  padding: 4px 0 !important;
+  min-width: 220px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* dropdown shadow */
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.15s ease-out;
+}
+
+/* 🔹 Dropdown items (options) */
+.Main-menubar [role="menuitem"] {
+  padding: 8px 10px !important;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+  color: navy!important 
+}
+
+/* 🔹 Hover effect */
+.Main-menubar [role="menuitem"]:hover {
+  background-color: black!important; /* cyan hover background */
+  color: #38bdf8!important; /* white text */
+  padding-left: 20px !important;
+}
+
+/* 🔹 Separator between menu items */
+.Main-menubar [data-radix-menubar-separator] {
+  height: 1px !important;
+  background-color: #475569 !important; /* soft gray line */
+  margin: 4px 0 !important;
+}
+
+/* 🔹 Highlight color for open/active menu triggers */
+.Main-menubar [data-state="open"],
+.Main-menubar button:hover {
+  color: #38bdf8 !important; /* cyan-400 text when active */
+}
+
+/* 🔹 Animation for dropdown opening */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+/* 🔹 Style for menu items with icons */
+.menu-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  stroke-width: 1.8;
+  color: #38bdf8; /* cyan-400 */
+}
+
+/* Hover makes icon brighter */
+.Main-menubar [role="menuitem"]:hover .menu-icon {
+  color: #ffffff;
+  transform: scale(1.1);
+  transition: 0.15s ease;
+}
+
+/* Optional: make dropdown text cleaner */
+.Main-menubar [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Slight padding alignment for nicer look */
+.Main-menubar [role="menuitem"] svg {
+  flex-shrink: 0;
+}
+/* Make custom buttons look EXACTLY like MenubarTrigger */
+/* Make custom buttons look EXACTLY like MenubarTrigger with border */
+.menubar-trigger-button {
+  background: white !important;
+  color: navy !important;
+  border: 2px solid black !important;   /* 🔥 SAME AS YOU REQUESTED */
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  height: 36px;                     
+  font-family: "Times New Roman", Times, serif;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+/* Hover same as MenubarTrigger */
+.menubar-trigger-button:hover {
+  background: black !important;
+  color: white !important;
+  transform: translateX(4px);
+}
+
+/* Icon style identical */
+.menubar-trigger-button .menu-icon {
+  color: #38bdf8;
+  width: 16px;
+  height: 16px;
+  transition: 0.2s ease;
+}
+
+.menubar-trigger-button:hover .menu-icon {
+  color: white !important;
+  transform: scale(1.1);
+}
+
+/* three input model*/
+.three-input-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;            /* 🔥 Full width of results sidebar */
+  box-sizing: border-box;
+}
+
+.three-input-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                 /* 🔥 Makes all 3 equal width */
+  min-width: 0;            /* 🔥 Prevents overflow in flexbox */
+}
+
+.three-input-label {
+  font-size: 1 rem;
+  font-weight: 600;
+  color: #212121;
+  margin-bottom: 4px;
+}
+
+.three-input-box {
+  height: 34px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  font-size: 0.9rem;
+  width: 100%;              /* 🔥 Fully responsive */
+  box-sizing: border-box;
+}
+/* safebox */
+.safe-box {
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 10px;
+  color:black;
+}
+
+/* SAFE = Green */
+.safe {
+  background-color: lightgreen; /* Tailwind green-500 */
+}
+
+/* UNSAFE = Red */
+.unsafe {
+  background-color: lightcoral; /* Tailwind red-500 */
+}
+.e-box{
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 10px;
+  color:black;
+  background-color: lightgreen;
+
+}
+.sub-heading {
+  width: 100%;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 15px 0 10px 0;
+  color: black; /* dark gray */
+  background-color: #FFF8B5;
+  letter-spacing: 0.5px;
+}
+.sentence{
+  font-size: 1rem;
+  text-align: center;
+  font-weight: 550;
+}
+
+/* Canvas and dropdown*/
+/* ============================
+   WALL CANVAS MAIN CONTAINER
+   ============================ */
+.wall-canvas-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;            /* p-2 */
+  gap: 8px;                /* gap-2 */
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+/* ============================
+   DROPDOWN CONTAINER
+   ============================ */
+.diagram-selector {
+  width: 240px;           /* same as SelectTrigger w-60 */
+  z-index: 10;            /* prevent overlap issues */
+}
+
+/* ============================
+   CANVAS AREA
+   ============================ */
+.wall-2d-canvas {
+  flex: 1;                /* take entire remaining height */
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+}
+/*-------------------------------------------------------menu styling*/
+/* WRAPPER */
+.menubar-wrapper {
+  width: 100%;
+}
+
+/* MAIN MENUBAR */
+.custom-menubar {
+  background: lightsalmon!important;
+  padding: 6px 12px !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white !important;
+}
+
+/* ======== TRIGGER BUTTONS (File, Design...) ======== */
+.custom-menubar [data-slot="menubar-trigger"] {
+  background: white!important;
+  color: black!important;
+  padding: 6px 12px !important;
+  font-weight: 500 !important;
+  font-size: 15px;
+  transition: 0.25s !important;
+  font-family: 'Times New Roman', Times, serif;
+
+}
+
+.custom-menubar [data-slot="menubar-trigger"]:hover {
+  background: black!important;
+  color: #38bdf8 !important;
+}
+
+/* ======== DROPDOWN PANEL ======== */
+.custom-menubar [data-slot="menubar-content"] {
+  background: #ffffff !important;
+  border: 1px solid #cfcfcf !important;
+  padding: 6px !important;
+  min-width: 180px !important;
+}
+
+/* ======== ITEMS INSIDE DROPDOWN ======== */
+.custom-menubar [data-slot="menubar-item"] {
+  padding: 8px 10px !important;
+  border-radius: 6px !important;
+  color: black !important;
+  font-size: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transition: 0.2s !important;
+}
+
+.custom-menubar [data-slot="menubar-item"]:hover {
+  background: #007bff !important;
+  color: white !important;
+}
+
+/* ====== SEPARATOR IN DROPDOWN ====== */
+.custom-menubar [data-slot="menubar-separator"] {
+  background: #cccccc !important;
+  height: 1px !important;
+  margin: 6px 0 !important;
+}
+
+/* ====== EXPORT + RESET BUTTONS ====== */
+.custom-button {
+  margin-left: 4px !important;
+  background: white !important;
+  color: black !important;
+  font-size: 15px;
+  padding: 6px 12px !important;
+  border-color: black;
+  cursor: pointer !important;
+  font-weight: 500;
+  justify-items: left;
+  font-size:15px;
+  transition: 0.2s !important;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.custom-button:hover {
+  background: black!important;
+  color: #38bdf8 !important;
+}
+
+/* PUSH LOGIN TO RIGHT SIDE */
+.push-right {
+  margin-left: auto !important;
+}
+
+/* LOGIN / LOGOUT BUTTON */
+.custom-login-btn {
+  background: white!important;
+  color: black !important;
+  font-weight: 500 !important;
+  font-size: 15px;
+  font-family: 'Times New Roman', Times, serif;
+  padding: 6px 14px !important;
+  border-color: black;
+  cursor: pointer !important;
+  transition: 0.25s !important;
+}
+
+.custom-login-btn:hover {
+  background: black !important;
+  color:#38bdf8 !important;
+}
+@media (max-width: 768px) {
+
+  .title-container {
+    height: 80px;
+  }
+
+  .title {
+    font-size: 4vw;
+  }
+
+  .app-name-left,
+  .app-name-right {
+    font-size: 3.8vw;
+  }
+
+  .logo, .logo-right {
+    height: 70%;
+  }
+
+  .tagline {
+    font-size: 3vw;
+    top: 62px;
+  }
+
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar-container,
+  .canvas-container,
+  .results-container {
+    flex: 0 0 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .wall-2d-canvas {
+    height: 350px !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .sidebar-container,
+  .results-container {
+    flex: 0 0 30%;
+    max-width: 30%;
+  }
+
+  .canvas-container {
+    flex: 0 0 40%;
+    max-width: 40%;
+  }
+
+  .title {
+    font-size: 2.5vw;
+  }
+
+  .app-name-left,
+  .app-name-right {
+    font-size: 2vw;
+  }
+
+  .tagline {
+    font-size: 1.5vw;
+  }
+}
+@media (min-width: 1024px) {
+  .title {
+    font-size: 1.7vw;
+  }
+
+  .app-name-left,
+  .app-name-right {
+    font-size: 1.4vw;
+  }
+
+  .tagline {
+    font-size: 1vw;
+  }
+}
+@media (min-width: 1440px) {
+  .title {
+    font-size: 1.3vw;
+  }
+
+  .app-name-left,
+  .app-name-right {
+    font-size: 1.2vw;
+  }
+
+  .tagline {
+    font-size: 0.8vw;
+  }
+}
+
+
+
+
+
+
